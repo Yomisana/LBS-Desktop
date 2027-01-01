@@ -1,0 +1,33 @@
+# Local settings, credentials and user data
+.codex/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+.npmrc
+*.pem
+*.pfx
+*.p12
+*.key
+*.log
+*.dmp
+userData/
+
+# Development and build outputs
+node_modules/
+.pnpm-store/
+dist/
+out/
+coverage/
+
+# Downloaded archives and private recovery workspaces
+recovered/
+*.asar
+*.asar.unpacked/
+*.exe
+*.7z
+*.zip
+*.bundle
+*.blockmap

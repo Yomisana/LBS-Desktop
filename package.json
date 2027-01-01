@@ -1,0 +1,56 @@
+{
+  "name": "lbs-desktop",
+  "productName": "LBS Desktop",
+  "version": "1.1.0-rc.1",
+  "private": true,
+  "license": "MIT",
+  "description": "Unofficial fullscreen desktop client for the Little Big Snake website",
+  "author": "Yomisana",
+  "homepage": "https://github.com/Yomisana/LBS-Desktop",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yomisana/LBS-Desktop.git"
+  },
+  "bugs": "https://github.com/Yomisana/LBS-Desktop/issues",
+  "main": "index.js",
+  "engines": { "node": ">=24" },
+  "packageManager": "pnpm@12.31.0",
+  "scripts": {
+    "start": "install-electron && electron .",
+    "test": "node --test \"test/*.test.cjs\"",
+    "test:desktop": "install-electron && electron tools/smoke.cjs",
+    "recover": "node tools/recover.cjs",
+    "dist:win": "electron-builder --win nsis --x64 --publish never",
+    "check:win": "node tools/check-package.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "io.github.yomisana.lbsdesktop",
+    "files": [
+      "index.js",
+      "src/core/*.js",
+      "src/resource/html/splash.html",
+      "src/resource/css/splash.css",
+      "src/resource/icon.svg"
+    ],
+    "extraFiles": ["LICENSE", "THIRD_PARTY_NOTICES.md"],
+    "asar": true,
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "publish": null,
+    "win": { "target": "nsis", "icon": "src/resource/icon.svg" },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "LBS-Desktop-${version}-Setup.${ext}"
+    }
+  }
+}
